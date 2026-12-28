@@ -2,7 +2,7 @@
 // Use url instead for collaborations or a file inside an existing repository.
 const PORTFOLIO = [
   {
-    title: "CyberShield", repo: "cybershield-command-center", category: "Security",
+    title: "CyberShield", demo: "cyber", repo: "cybershield-command-center", category: "Security",
     art: "art/cybershield.svg", label: "Endpoint security",
     summary: "Offline ransomware detection and file recovery, with a live dashboard for incident response.",
     story: "A ransomware alert leaves an operator with two immediate questions. Which files were affected, and can we get them back? I connected our team’s offline detector to a React dashboard over WebSockets. Operators can review alerts, track isolation and confirm that files were restored from versioned backups.",
@@ -10,7 +10,7 @@ const PORTFOLIO = [
     tools: ["Python", "FastAPI", "React", "WebSockets", "PostgreSQL", "Redis"]
   },
   {
-    title: "StorePulse AI", repo: "E-CELL-IITBOMBAY", category: "AI & data",
+    title: "StorePulse AI", demo: "store", repo: "E-CELL-IITBOMBAY", category: "AI & data",
     art: "art/storepulse.svg", label: "Computer vision",
     summary: "A retail traffic tracker and floor plan editor for testing ways to reduce congestion.",
     story: "I used YOLO11 and ByteTrack to measure how long shoppers stay in different areas of a store. When someone briefly crossed a zone boundary, the tracker counted an extra visit. A two-second grace period fixed that. I also built a floor plan editor to compare walking distances before moving shelves.",
@@ -18,7 +18,7 @@ const PORTFOLIO = [
     tools: ["Python", "OpenCV", "YOLO11", "ByteTrack", "FastAPI", "React"]
   },
   {
-    title: "YODHRA", repo: "Hackfusion2.0-APP", category: "Security",
+    title: "YODHRA", demo: "yodhra", repo: "Hackfusion2.0-APP", category: "Security",
     art: "art/yodhra.svg", label: "Campus security",
     summary: "A phishing checker for campus messages, suspicious web addresses and QR codes.",
     story: "A QR code on a campus notice can hide a lookalike domain. I built a tool that checks the destination without opening it, then explains the warning signs. The app groups related reports so campus staff can spot the same scam reaching different students.",
@@ -101,6 +101,11 @@ const PORTFOLIO = [
     title: "Calculator", repo: "Calculator", category: "Practice",
     summary: "A browser calculator I built to practice interface styling and JavaScript event handling.",
     tools: ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    title: "Portfolio V2", repo: "Portfolio", category: "Web & mobile",
+    summary: "My interactive portfolio, with three browser demos, two career views and a searchable GitHub archive.",
+    tools: ["JavaScript", "HTML", "CSS", "SVG", "GitHub API"]
   },
   {
     title: "First Portfolio", repo: "Portfilo", category: "Web & mobile",

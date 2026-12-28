@@ -4,7 +4,7 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const narrow = matchMedia('(max-width: 850px)');
+const narrow = matchMedia('(max-width: 980px)');
 const icon = name => '<svg class="ico" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 const make = (tag, style, text) => {
   const item = document.createElement(tag);
@@ -18,12 +18,12 @@ function updateTheme() {
   const dark = root.dataset.theme === 'dark';
   $('#theme').innerHTML = icon(dark ? 'sun' : 'moon');
   $('#theme').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  $('meta[name=theme-color]').content = dark ? '#181817' : '#f8f8f4';
+  $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
 }
 updateTheme();
 $('#theme').onclick = () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('og-theme', root.dataset.theme); } catch {}
+  try { localStorage.setItem('og-theme-'+root.dataset.mode, root.dataset.theme); } catch {}
   updateTheme();
 };
 function menu(open) {
@@ -104,6 +104,7 @@ function openProject(p) {
   $('#source').hidden = !(p.repo || p.url);
   if(p.repo || p.url) $('#source').href = p.url || repoURL(p.repo);
   else $('#source').removeAttribute('href');
+  prepareCase(p);
   $('#details').showModal();
   $('#details').scrollTop = 0;
 }
@@ -125,6 +126,7 @@ for (const p of PORTFOLIO.filter(item => item.art)) {
   img.height = 480;
   art.append(img);
   const heading = make('span','project-name',p.title);
+  card.dataset.project = p.repo;
   heading.insertAdjacentHTML('beforeend', icon('plus'));
   card.append(art,heading, make('span','summary', p.summary));
   $('#features').append(card);
@@ -132,7 +134,7 @@ for (const p of PORTFOLIO.filter(item => item.art)) {
 
 // Search runs on the local collection even when GitHub is unavailable.
 let projects = PORTFOLIO.slice();
-let checked = false;
+
 const query = $('#query');
 const category = $('#category');
 function renderResults() {
@@ -161,45 +163,6 @@ $('#clear').onclick = () => {
   query.focus();
 };
 
-// Only public data from the owner is accepted. Titles and descriptions from
-// GitHub go into text nodes. Local write-ups, artwork and collaborations stay intact.
-async function discoverProjects() {
-  if (checked || !navigator.onLine) return;
-  checked = true;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-  const existing = new Set(PORTFOLIO.map(p => p.repo?.toLowerCase()));
-  const extra = [];
-  try {
-    for(let page=1; ; page++) {
-      const url = 'https://api.github.com/users/omkar2xt/repos?type=owner&sort=created&per_page=100&page=' + page;
-      const response = await fetch(url, {signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer'});
-      if (!response.ok) return;
-      const repos = await response.json();
-      if (!Array.isArray(repos)) return;
-      for (const r of repos) {
-        if (r.private !== false || r.owner?.login?.toLowerCase() !== 'omkar2xt' ||
-          !/^[a-zA-Z0-9_.-]+$/.test(r.name) || existing.has(r.name.toLowerCase())) continue;
-        existing.add(r.name.toLowerCase());
-        extra.push({
-          repo:r.name, title:r.name, category:'Open source',
-          label:r.fork ? 'Fork · GitHub' : 'Public repository',
-          summary:(r.fork ? 'Fork · ' : '') + (r.description || 'View project files and recent changes on GitHub.'),
-          tools:[r.language, ...(r.topics || [])].filter(Boolean)
-        });
-      }
-      if (repos.length < 100) break;
-    }
-    if(extra.length) {
-      projects = projects.concat(extra);
-      if (!$('#archive').hidden) renderResults();
-    }
-  } catch {
-    // Offline, public API rate limits and restrictive hosting policies are expected.
-  } finally {
-    clearTimeout(timeout);
-  }
-}
 function showArchive(open) {
   $('#features').hidden = open;
   $('#archive').hidden = !open;
@@ -208,7 +171,7 @@ function showArchive(open) {
   $('#work-title').innerHTML = (open ? 'All projects' : 'Selected projects') + '<span>.</span>';
   if(open) {
     renderResults();
-    discoverProjects();
+    refreshGitHub();
   }
   $('#work').scrollIntoView({block:'start'});
 }

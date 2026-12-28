@@ -1,33 +1,48 @@
-# Omkar Gurav | Portfolio
+# Omkar Gurav · Portfolio
 
-## Open on Windows
+[Visit the portfolio](https://omkar2xt.github.io/Portfolio/) · [All repositories](https://github.com/omkar2xt?tab=repositories) · [LinkedIn](https://www.linkedin.com/in/omkar-gurav-715a10268/)
 
-1. Right-click the ZIP and choose **Extract All**.
-2. Open the extracted folder and double-click **index.html** in Chrome, Edge, Firefox or Safari.
+I’m a computer science student in Belagavi, India. I build full-stack applications and cybersecurity tools. My portfolio brings together the projects, experiments and hackathons behind that work.
 
-No installation, account, build step or API key is required. Keep all folders next to index.html. The site uses relative paths and works at a domain root or a GitHub Pages project path.
+## Try a project
 
-## Publish on GitHub Pages
+| Project | What you can do |
+| --- | --- |
+| [StorePulse AI](https://omkar2xt.github.io/Portfolio/?demo=store#lab) | Change the arrival rate, switch on a second checkout and watch the queue change on a store floor plan. |
+| [CyberShield](https://omkar2xt.github.io/Portfolio/?demo=cyber#lab) | Follow a simulated incident from the first alert through isolation and file recovery. |
+| [YODHRA](https://omkar2xt.github.io/Portfolio/?demo=yodhra#lab) | Check three fictional campus messages and see how small changes in a domain can signal phishing. |
 
-1. If replacing the older site, back up the current project first. To keep the earlier work accessible, use a new repository or a separate branch that preserves the original main branch.
-2. Place index.html, the CSS, the JavaScript and every asset folder at the root of the branch you intend to publish. Avoid nesting them one directory deeper.
-3. In the repository’s **Settings → Pages**, choose **Deploy from a branch**, pick that branch and **/(root)**, then save.
+Each demo uses sample data in the browser. The project case studies explain how the original applications work and link to their source code.
 
-Before public release, review both résumé PDFs. They include the phone number and email address from the original documents. The private activity record is excluded. The contact link opens a mail application. Copying the address may require HTTPS or localhost. If clipboard access is blocked, the site selects the address for manual copying.
+## Explore the site
 
-## Edit the portfolio
+- Choose **Software** or **Cybersecurity** to change the introduction, featured work, demo order and first résumé. Each view remembers its own theme.
+- Press **Ctrl K** or **⌘ K** to jump to a project, section or action. The search icon works on touchscreens.
+- Open **Terminal** and enter `help` for portfolio commands. Use the up and down arrows to revisit commands. The terminal only accepts the built-in portfolio commands.
+- Choose **All projects** to search by name, technology or category. The saved collection includes 21 public GitHub repositories and five additional projects as of 29 December 2026. The Gemini CLI fork is labeled separately.
+- Use the pause control beside the technology strip to stop continuous motion. The site respects reduced-motion preferences.
 
-- **index.html** contains the introduction, contact links, experience, education, hackathons, inline icons and the portrait clipping path.
-- **projects.js** holds all curated entries. The entries with an art field appear in the featured grid. Use an exact repository name in repo, or set url for a collaboration. Omit both fields for work that has no public source link.
-- **styles.css** contains the palette, layouts, motion settings, dark theme and breakpoints.
-- **app.js** handles the project archive, search, dialogs, navigation, theme, local time and motion controls.
-- **documents/** holds both original one-page résumés. Keep the filenames or update their links in index.html.
-- **art/** contains original, illustrative vector covers. The QR pattern is decorative. The covers are illustrations, not live project screenshots.
-- **assets/** contains the original portrait from the previous portfolio, the monogram and a subtle grain texture. The portrait mask matches this specific photo.
-- **fonts/** contains DM Sans and DM Mono with their SIL Open Font License files. Technology and profile symbols use Simple Icons (CC0 1.0, https://github.com/simple-icons/simple-icons). Brand names and trademarks belong to their respective owners.
+## Run locally
 
-## How the archive works
+Extract the ZIP and open `index.html` in a modern browser. Keep the asset and document folders beside it. The site uses HTML, CSS, JavaScript and SVG with no package installation or build step.
 
-The offline snapshot includes the 20 public repositories found under omkar2xt on December 28, 2026, including the labeled Gemini CLI fork. It also includes the CogniCode collaboration, AcademIQ and three projects embedded in the older portfolio. The public URLs for those early projects point into the original main.js.
+GitHub Pages publishes the root of `main`. The empty `.nojekyll` marker keeps the site static. All local assets use relative paths.
 
-Opening **All projects** checks the public GitHub API once per page load for additional repositories. The browser sends no authentication credentials. If the API is unavailable, rate-limited or offline, all 25 local entries remain searchable. New repositories appear under Open source. Edit projects.js to categorize them, add custom text or remove an entry that is no longer public. No private repositories or account tokens are in the archive.
+## Data and privacy
+
+The archive and activity panel check the public GitHub API for updates. New public repositories appear under **Open source**. The dashboard also checks Codeforces for public contest information. Saved project data and the profile links remain available when those services cannot be reached.
+
+Theme choices, career focus and basic interaction counts stay in the visitor’s browser. The `stats` command only shows activity in that browser. The contact form prepares an email draft for review or copying. It does not store or send the message.
+
+## Source guide
+
+| File | Contents |
+| --- | --- |
+| `index.html` | Page sections, profile, links, dialogs and inline icons |
+| `styles.css` | Themes, responsive layouts, typography and motion |
+| `projects.js` | Project descriptions, source links, categories and featured artwork |
+| `app.js` | Navigation, filters, project dialogs, theme controls and local time |
+| `lab.js` | Sample data and interactive simulations |
+| `studio.js` | Career views, case studies, public activity, search, terminal, contact and globe animation |
+
+The two résumé PDFs are under `documents/`. The portrait and monogram are in `assets/`. Project illustrations are in `art/`. DM Sans and DM Mono ship with their SIL Open Font Licenses in `fonts/`. Technology and profile symbols use [Simple Icons](https://github.com/simple-icons/simple-icons). Brand names and trademarks belong to their respective owners.
