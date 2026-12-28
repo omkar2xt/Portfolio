@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480"><defs><path id="shield" d="M0-162C56-124 104-116 140-110V-6C140 61 89 135 0 172-89 135-140 61-140-6V-110C-104-116-56-124 0-162Z"/>
+<radialGradient id="bg"><stop stop-color="#1845bc"/><stop offset="1" stop-color="#070f2a"/></radialGradient>
+<linearGradient id="slate" x2="1" y2=".9"><stop stop-color="#74bfff"/><stop offset=".28" stop-color="#005fff"/><stop offset=".65" stop-color="#1836b3"/><stop offset=".96" stop-color="#54e1ff"/></linearGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" fill="none" stroke="#8aaaff" opacity=".28"/></pattern>
+<filter id="blur" x="-100%" y="-100%" height="300%" width="300%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+<rect width="720" height="480" fill="url(#bg)"/><rect width="720" height="480" fill="url(#grid)"/>
+<g transform="translate(359 236)" stroke="#6290ff" fill="none">
+<circle r="198" stroke-dasharray="170 30" stroke-width="1" opacity="0.4"/>
+<circle r="219" stroke-dasharray="1 9" stroke-width="8" opacity="0.7"/>
+<circle r="240" stroke-dasharray="170 30" stroke-width="1" opacity="0.4"/>
+<circle r="261" stroke-dasharray="1 9" stroke-width="1" opacity="0.4"/>
+<path transform="rotate(0)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(18)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(36)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(54)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(72)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(90)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(108)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(126)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(144)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(162)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(180)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(198)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(216)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(234)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(252)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(270)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(288)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(306)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(324)" d="M0-198V-212" stroke-width="2"/>
+<path transform="rotate(342)" d="M0-198V-212" stroke-width="2"/>
+<path d="M-360 0h720M0-240v480" stroke-dasharray="3 11"/>
+<g transform="skewY(-9) scale(.9 1)">
+<use href="#shield" x="32" y="12.8" fill="#0c258a" fill-opacity=".24" stroke="#89baff" stroke-width="1.6"/>
+<use href="#shield" x="28" y="11.200000000000001" fill="#0c258a" fill-opacity=".24" stroke="#477cff" stroke-width="1.6"/>
+<use href="#shield" x="24" y="9.600000000000001" fill="#0c258a" fill-opacity=".24" stroke="#89baff" stroke-width="1.6"/>
+<use href="#shield" x="20" y="8" fill="#0c258a" fill-opacity=".24" stroke="#477cff" stroke-width="1.6"/>
+<use href="#shield" x="16" y="6.4" fill="#0c258a" fill-opacity=".24" stroke="#89baff" stroke-width="1.6"/>
+<use href="#shield" x="12" y="4.800000000000001" fill="#0c258a" fill-opacity=".24" stroke="#477cff" stroke-width="1.6"/>
+<use href="#shield" x="8" y="3.2" fill="#0c258a" fill-opacity=".24" stroke="#89baff" stroke-width="1.6"/>
+<use href="#shield" x="4" y="1.6" fill="#0c258a" fill-opacity=".24" stroke="#477cff" stroke-width="1.6"/>
+<use href="#shield" x="0" y="0" fill="#0c258a" fill-opacity=".24" stroke="#89baff" stroke-width="1.6"/>
+<use href="#shield" x="-4" y="-1.6" fill="#0c258a" fill-opacity=".24" stroke="#477cff" stroke-width="1.6"/>
+<use href="#shield" x="-8" y="-3.2" fill="#0c258a" fill-opacity=".24" stroke="#89baff" stroke-width="1.6"/>
+<use href="#shield" x="-12" y="-4.800000000000001" fill="#0c258a" fill-opacity=".24" stroke="#477cff" stroke-width="1.6"/>
+<use href="#shield" x="-16" y="-6.4" fill="#0c258a" fill-opacity=".24" stroke="#89baff" stroke-width="1.6"/>
+<use href="#shield" x="-20" y="-8" fill="#0c258a" fill-opacity=".24" stroke="#477cff" stroke-width="1.6"/>
+<use href="#shield" x="-24" y="-9.600000000000001" fill="#0c258a" fill-opacity=".24" stroke="#89baff" stroke-width="1.6"/>
+<use href="#shield" x="-28" y="-11.200000000000001" fill="#0c258a" fill-opacity=".24" stroke="#477cff" stroke-width="1.6"/>
+<use href="#shield" x="-32" y="-12.8" fill="#0c258a" fill-opacity=".24" stroke="#89baff" stroke-width="1.6"/>
+<g transform="translate(-32 -12.8)">
+<use href="#shield" fill="url(#slate)" stroke-width="3" stroke="#cefaff"/>
+<use href="#shield" transform="scale(1.000)" stroke="white" opacity="0.6"/>
+<use href="#shield" transform="scale(0.965)" stroke="white" opacity="0.581"/>
+<use href="#shield" transform="scale(0.930)" stroke="white" opacity="0.5619999999999999"/>
+<use href="#shield" transform="scale(0.895)" stroke="white" opacity="0.5429999999999999"/>
+<use href="#shield" transform="scale(0.860)" stroke="white" opacity="0.524"/>
+<use href="#shield" transform="scale(0.825)" stroke="white" opacity="0.505"/>
+<use href="#shield" transform="scale(0.790)" stroke="white" opacity="0.486"/>
+<use href="#shield" transform="scale(0.755)" stroke="white" opacity="0.46699999999999997"/>
+<use href="#shield" transform="scale(0.720)" stroke="white" opacity="0.44799999999999995"/>
+<use href="#shield" transform="scale(0.685)" stroke="white" opacity="0.429"/>
+<use href="#shield" transform="scale(0.650)" stroke="white" opacity="0.41"/>
+<use href="#shield" transform="scale(0.615)" stroke="white" opacity="0.391"/>
+<use href="#shield" transform="scale(0.580)" stroke="white" opacity="0.372"/>
+<use href="#shield" transform="scale(0.545)" stroke="white" opacity="0.353"/>
+<use href="#shield" transform="scale(0.510)" stroke="white" opacity="0.33399999999999996"/>
+<use href="#shield" transform="scale(0.475)" stroke="white" opacity="0.315"/>
+<use href="#shield" transform="scale(0.440)" stroke="white" opacity="0.296"/>
+<use href="#shield" transform="scale(0.405)" stroke="white" opacity="0.27699999999999997"/>
+<use href="#shield" transform="scale(0.370)" stroke="white" opacity="0.258"/>
+<path d="M0-162V172C89 135 140 61 140-6V-110C104-116 56-124 0-162Z" fill="#060e50" opacity=".27"/>
+<g filter="url(#blur)" stroke="white"><path d="M-14 0a29 29 0 1 1 28 0l8 54h-44Z" fill="#dfedff"/></g><path d="M-14 0a29 29 0 1 1 28 0l8 54h-44Z" fill="#dfedff"/>
+</g></g>
+<g fill="white" stroke="none"><circle transform="rotate(25)" cy="198" r="5"/>
+<circle transform="rotate(85)" cy="198" r="3"/>
+<circle transform="rotate(145)" cy="198" r="5"/>
+<circle transform="rotate(205)" cy="198" r="3"/>
+<circle transform="rotate(265)" cy="198" r="5"/>
+<circle transform="rotate(325)" cy="198" r="3"/></g>
+</g>
+</svg>
