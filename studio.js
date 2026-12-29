@@ -2,11 +2,11 @@
 // Profile and case studies
 const views={
   software:{
-    lead:'<strong>Full-stack developer.</strong> I build Python APIs and React apps, from a retail floor plan simulator to a live security dashboard.',
+    role:'Full-stack developer.', lead:'I build Python APIs and React apps, from a retail floor plan simulator to a live security dashboard.',
     demo:'store',button:'Try the demos',theme:'light',order:['store','cyber','yodhra']
   },
   security:{
-    lead:'<strong>Cybersecurity developer.</strong> I build tools to spot phishing, investigate incidents and recover files after ransomware attacks.',
+    role:'Cybersecurity developer.', lead:'I build tools to spot phishing, investigate incidents and recover files after ransomware attacks.',
     demo:'cyber',button:'Try security lab',theme:'dark',order:['cyber','yodhra','store']
   }
 };
@@ -19,7 +19,7 @@ function prepareCase(p) {
   $('#pipeline').replaceChildren();
   $('#case-demo').hidden = !p.demo;
   if(p.demo) {
-    $('#case-demo').innerHTML=icon('play')+'Try demo';
+    $('#case-demo').replaceChildren(icon('play'),'Try demo');
     $('#case-demo').onclick=()=>{$('#details').close();goDemo(p.demo)};
     const steps=make('ol','diagram');
     steps.setAttribute('aria-label','How the project works');
@@ -44,11 +44,11 @@ function switchMode(key,animate=true) {
   root.dataset.theme=v.theme;
   try{
     localStorage.setItem('og-mode',key);
-    root.dataset.theme=localStorage.getItem('og-theme-'+key)||v.theme;
+    root.dataset.theme=readChoice('og-theme-'+key,['light','dark'],v.theme);
   }catch{}
   updateTheme();
   $$('.modes button').forEach(button=>button.setAttribute('aria-pressed',String(key===button.dataset.modePick)));
-  $('.intro-body').innerHTML=v.lead;
+  $('.intro-body').replaceChildren(make('strong','',v.role),' '+v.lead);
   $('#try span').textContent=v.button;
   $('#resume-title').after(resumeRows[Number(key==='security')]);
   resumeRows.forEach((row,i)=>row.classList.toggle('suggested',i===Number(key==='security')));
@@ -124,7 +124,7 @@ function renderStats(data,animate=false) {
   sorted.forEach(([k,n],i)=>{
     const segment=make('i');
     const bg=colors[i%colors.length];
-    segment.style.cssText='flex:'+n+';background:'+bg;
+    segment.style.flex=String(n);segment.style.backgroundColor=bg;
     segment.title=k+' · '+n;bar.append(segment);
     const label=make('span');const swatch=make('i');swatch.style.background=bg;
     label.append(swatch,document.createTextNode(k),make('b','',String(n)));
@@ -133,15 +133,36 @@ function renderStats(data,animate=false) {
   $('#languages').replaceChildren(bar,key);
   const recent=[...data].filter(r=>Date.parse(r.pushed_at)).sort((a,b)=>Date.parse(b.pushed_at)-Date.parse(a.pushed_at)).slice(0,4);
   $('#pushes').replaceChildren(...recent.map(r=>{
-    const link=make('a');link.href=repoURL(r.name);link.target='_blank';link.rel='noreferrer';
+    const link=make('a');link.href=repoURL(r.name);link.target='_blank';link.rel='noopener noreferrer';
     link.append(make('strong','',r.name),make('time','',shortDate.format(new Date(r.pushed_at))));return link;
   }));
 }
+// The browser is only allowed to make credential-free reads from these public endpoints.
+const dataEndpoints=new Set([
+  'https://api.github.com/users/omkar2xt/repos',
+  'https://api.github.com/repos/omkar2xt/Leetcode/git/trees/main',
+  'https://codeforces.com/api/user.info'
+]);
+const plainText=(value,limit)=>typeof value==='string'
+  ? value.replace(/[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g,' ').trim().slice(0,limit) : '';
+function publicRepo(r){
+  if(!r || r.private!==false || (r.visibility && r.visibility!=='public') ||
+    r.owner?.id!==215307942 || r.owner.login!=='omkar2xt' || !validRepo(r.name)) return null;
+  return {
+    name:r.name, fork:r.fork===true, language:plainText(r.language,48),
+    description:plainText(r.description,320),
+    stargazers_count:Number.isSafeInteger(r.stargazers_count)&&r.stargazers_count>0?r.stargazers_count:0,
+    pushed_at:typeof r.pushed_at==='string' && Number.isFinite(Date.parse(r.pushed_at))?r.pushed_at:null,
+    topics:Array.isArray(r.topics)?r.topics.slice(0,20).map(x=>plainText(x,50)).filter(Boolean):[]
+  };
+}
 async function publicData(url){
+  const dest=new URL(url);
+  if(dest.username||dest.password||!dataEndpoints.has(dest.origin+dest.pathname))throw Error('Unsupported data source');
   const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),7500);
   try{
-    const response=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
-    if(!response.ok)throw Error('Unavailable');
+    const response=await fetch(dest.href,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',headers:{Accept:'application/json'}});
+    if(!response.ok||!/^application\/json\b/i.test(response.headers.get('content-type')||''))throw Error('Unavailable');
     return await response.json();
   }finally{clearTimeout(timer)}
 }
@@ -156,9 +177,9 @@ async function refreshGitHub(force=false) {
     for(let page=1;page<=20;page++){
       const items=await publicData('https://api.github.com/users/omkar2xt/repos?type=owner&sort=pushed&per_page=100&page='+page);
       if(!Array.isArray(items))throw Error('Invalid response');
-      for(const r of items){
-        if(r.private!==false||r.owner?.login?.toLowerCase()!=='omkar2xt'||typeof r.name!=='string'||!/^[a-zA-Z0-9_.-]+$/.test(r.name))continue;
-        all.set(r.name.toLowerCase(),r);
+      for(const row of items){
+        const r=publicRepo(row);
+        if(r) all.set(r.name.toLowerCase(),r);
       }
       if(items.length<100)break;
     }
@@ -169,6 +190,8 @@ async function refreshGitHub(force=false) {
       if(saved.has(id))continue;
       extra.push({title:r.name,repo:r.name,category:'Open source',label:r.fork?'GitHub fork':'Public repository',summary:(r.fork?'Fork · ':'')+(r.description||'Project source and updates on GitHub.'),tools:[r.language,...(r.topics||[])].filter(Boolean)});
     }
+    publicNames=new Set(all.keys());
+    if(activeProject)setSource(activeProject);
     projects=PORTFOLIO.concat(extra);
     if(!$('#archive').hidden)renderResults();
     renderStats([...all.values()],true);
@@ -189,7 +212,7 @@ async function codingStats(){
   const readRating=async()=>{
     const data=await publicData('https://codeforces.com/api/user.info?handles=og26');
     const r=data.result?.[0];if(r?.handle?.toLowerCase()!=='og26')return;
-    $('#cf-stats').textContent=Number.isFinite(r.rating)?'og26 · Rating '+r.rating+' · '+r.rank:'og26 · Unrated';
+    $('#cf-stats').textContent=Number.isFinite(r.rating)?'og26 · Rating '+r.rating+' · '+plainText(r.rank,45):'og26 · Unrated';
   };
   await Promise.allSettled([readSolutions(),readRating()]);
 }
@@ -205,7 +228,14 @@ if('IntersectionObserver' in window){
 
 // Local-only engagement counts. No form contents or identifiers are retained.
 function counters(){
-  try{return JSON.parse(localStorage.getItem('og-counts'))||{}}catch{return {}}
+  const values={};
+  try {
+    const data=JSON.parse(localStorage.getItem('og-counts'));
+    for(const key of ['visits','projects','demos','downloads']){
+      if(Number.isSafeInteger(data?.[key])&&data[key]>=0)values[key]=data[key];
+    }
+  } catch {}
+  return values;
 }
 function countEvent(type) {
   try{const c=counters();c[type]=(Number(c[type])||0)+1;localStorage.setItem('og-counts',JSON.stringify(c))}catch{}
@@ -243,7 +273,7 @@ function highlight(i,scroll=true){
 }
 function matchCommands(){
   const entries=actions.concat(projects.map(p=>[p.title,'Project',()=>openProject(p),p.tools.join(' ')+' '+(p.repo||'')]));
-  const term=cmd.value.trim().toLowerCase();
+  const term=cmd.value.slice(0,120).trim().toLowerCase();
   const matches=entries.filter(([t,k,fn,search])=>(t+' '+k+' '+(search||'')).toLowerCase().includes(term));
   $('#matches').replaceChildren(...matches.map(([t,k,fn],i)=>{
     const row=make('button');row.id='hit-'+i;row.type='button';
@@ -276,7 +306,7 @@ const log=$('#console-log');
 const promptBox=$('#prompt');
 let historyIndex=0;
 const inputs=[];
-function line(t,style=''){log.append(make('p',style,t));log.scrollTop=log.scrollHeight}
+function line(t,style=''){log.append(make('p',style,t));while(log.childElementCount>100)log.firstElementChild.remove();log.scrollTop=log.scrollHeight}
 function openTerminal(){terminal.showModal();promptBox.focus();log.scrollTop=log.scrollHeight}
 $$('[data-terminal]').forEach(b=>b.onclick=openTerminal);
 const answers={
@@ -293,9 +323,9 @@ const answers={
   clear:()=>{log.replaceChildren()}
 };
 function command(value){
-  const name=value.trim().toLowerCase();promptBox.value='';
+  const name=value.slice(0,60).trim().toLowerCase();promptBox.value='';
   if(!name)return;
-  inputs.push(name);historyIndex=inputs.length;line('$ '+name,'input-line');
+  inputs.push(name);if(inputs.length>40)inputs.shift();historyIndex=inputs.length;line('$ '+name,'input-line');
   const answer=Object.hasOwn(answers,name)?answers[name]():'Unknown command. Type help for options.';
   if(answer)line(answer);
   if(terminal.open)promptBox.focus();
@@ -319,7 +349,7 @@ const awards=[
 ];
 awards.forEach(([title,when,detail],i)=>{
   const item=document.createElement('details');item.name='credentials';item.open=i===0;
-  const head=make('summary','',title);head.insertAdjacentHTML('beforeend',icon('plus'));
+  const head=make('summary','',title);head.append(icon('plus'));
   item.append(head,make('span','meta',when),make('p','',detail));$('#certificate-list').append(item);
 });
 $$('[data-credentials]').forEach(b=>b.onclick=()=>$('#credentials').showModal());
@@ -334,12 +364,12 @@ function draft(){
   }
   if(!contact.reportValidity())return;
   const fields=new FormData(contact);
-  return {subject:'Portfolio inquiry from '+fields.get('sender').trim(),body:fields.get('message').trim()+'\n\n'+fields.get('sender').trim()+'\n'+fields.get('reply').trim()};
+  return {subject:'Portfolio inquiry from '+plainText(fields.get('sender'),80),body:fields.get('message').trim()+'\n\n'+plainText(fields.get('sender'),80)+'\n'+fields.get('reply').trim()};
 }
 contact.onsubmit=e=>{
   e.preventDefault();const mail=draft();if(!mail)return;
   $('#form-state').textContent='Send the draft from your email app. If it didn’t open, copy the draft instead.';
-  location.href=$('#email').href+'?subject='+encodeURIComponent(mail.subject)+'&body='+encodeURIComponent(mail.body);
+  location.href='mailto:omkargurav3654@gmail.com'+'?subject='+encodeURIComponent(mail.subject)+'&body='+encodeURIComponent(mail.body);
 };
 $('#copy-draft').onclick=async()=>{
   const mail=draft();if(!mail)return;
@@ -397,4 +427,3 @@ for(const target of $$('.feature .art,.hero-actions .pill')){
   });
   target.addEventListener('pointerleave',()=>target.style.transform='');
 }
-

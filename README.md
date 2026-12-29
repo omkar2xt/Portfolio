@@ -46,3 +46,11 @@ Theme choices, career focus and basic interaction counts stay in the visitor’s
 | `studio.js` | Career views, case studies, public activity, search, terminal, contact and globe animation |
 
 The two résumé PDFs are under `documents/`. The portrait and monogram are in `assets/`. Project illustrations are in `art/`. DM Sans and DM Mono ship with their SIL Open Font Licenses in `fonts/`. Technology and profile symbols use [Simple Icons](https://github.com/simple-icons/simple-icons). Brand names and trademarks belong to their respective owners.
+
+## Security and mobile support
+
+The site serves its scripts, artwork, fonts and styles locally. Its Content Security Policy restricts external data requests to the public repository list, the LeetCode solution tree and the Codeforces profile. Requests omit credentials and reject redirects. API text is inserted as text, and demo panels use local templates. Browsers that support Trusted Types also enforce the restriction on HTML injection.
+
+Visitors can read public project summaries and download the two public résumés. Only publish information you intend to share. A private project needs a private source repository. If a repository changes visibility, remove any sensitive details from the saved collection and linked documents as well.
+
+The layout adapts to display width, safe areas and phone orientation. On short screens the menu uses two columns. Dialogs and search results scroll independently, and the page supports browser zoom.
